@@ -1,0 +1,24 @@
+diff --git a/sysdeps/unix/sysv/linux/configure.ac b/sysdeps/unix/sysv/linux/configure.ac
+--- a/sysdeps/unix/sysv/linux/configure.ac
++++ b/sysdeps/unix/sysv/linux/configure.ac
+@@ -33,7 +33,7 @@
+ # set arch_minimum_kernel already, let that override our defaults here.
+ # Note that we presume such a fragment has set libc_cv_gcc_unwind_find_fde
+ # if appropriate too.
+-test -n "$arch_minimum_kernel" || arch_minimum_kernel=3.2.0
++test -n "$arch_minimum_kernel" || arch_minimum_kernel=3.0.0
+ if test -n "$minimum_kernel"; then
+   changequote(,)
+   user_version=$((`echo "$minimum_kernel.0.0.0" | sed 's/\([0-9]*\)\.\([0-9]*\)\.\([0-9]*\).*/\1 \* 65536 + \2 \* 256 + \3/'`))
+diff --git a/sysdeps/unix/sysv/linux/configure b/sysdeps/unix/sysv/linux/configure
+--- a/sysdeps/unix/sysv/linux/configure
++++ b/sysdeps/unix/sysv/linux/configure
+@@ -56,7 +56,7 @@
+ # set arch_minimum_kernel already, let that override our defaults here.
+ # Note that we presume such a fragment has set libc_cv_gcc_unwind_find_fde
+ # if appropriate too.
+-test -n "$arch_minimum_kernel" || arch_minimum_kernel=3.2.0
++test -n "$arch_minimum_kernel" || arch_minimum_kernel=3.0.0
+ if test -n "$minimum_kernel"; then
+ 
+   user_version=$((`echo "$minimum_kernel.0.0.0" | sed 's/\([0-9]*\)\.\([0-9]*\)\.\([0-9]*\).*/\1 \* 65536 + \2 \* 256 + \3/'`))

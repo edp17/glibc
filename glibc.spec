@@ -5,7 +5,7 @@
 Name: glibc
 
 Summary: GNU C library shared libraries
-Version: 2.41+git5
+Version: 2.41+git5+3.0.0
 Release: 0
 License: LGPLv2+ and LGPLv2+ with exceptions and GPLv2+
 URL: http://www.gnu.org/software/libc/
@@ -22,6 +22,10 @@ Patch7: 0007-scratchbox2-Add-new-option-rpath-prefix-to-ld.so.patch
 Patch8: 0008-Define-bits-endian.h-instead-of-generating-it.patch
 Patch9: 0009-Revert-elf-Refuse-to-dlopen-PIE-objects-BZ-24323.patch
 Patch10: 0010-posix-Fix-double-free-after-allocation-failure-in-re.patch
+
+# Support legacy Linux 3.0 kernels.
+# Based on elros34's glibc 2.30 compatibility work.
+Patch11: glibc-2.41-kernel-3.0.patch
 
 Provides: ldconfig
 # The dynamic linker supports DT_GNU_HASH
@@ -41,7 +45,7 @@ BuildRequires: gawk,  util-linux
 # This gcc >= 3.2 is to ensure that __frame_state_for is exported by glibc
 # will be compatible with egcs 1.x.y
 BuildRequires: gcc >= 3.2
-%define enablekernel 3.2
+%define enablekernel 3.0.0
 %ifarch %{ix86}
 %ifarch i486
 %define _target_cpu	i486
